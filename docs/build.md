@@ -40,8 +40,8 @@ was rejected.
 The build also downloads the onboard Zigbee firmware and installer from this
 repository's GitHub release and checks them against the hashes in
 `futurehome/cube2v0/zigbee-firmware.sha256`. They are placed on the boot
-partition but are only installed if you opt in; see
-[automatic install](zigbee.md#automatic-install-from-the-haos-image-opt-in).
+partition and installed on the radio at first boot unless you opt out; see
+[automatic install](zigbee.md#automatic-install-from-the-haos-image).
 
 The build downloads upstream components, including Rockchip boot blobs.
 Those binaries are **not** stored in this repository. See

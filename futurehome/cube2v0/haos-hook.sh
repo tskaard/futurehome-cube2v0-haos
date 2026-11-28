@@ -17,7 +17,7 @@ function haos_pre_image() {
 
 
 # Put the onboard Zigbee firmware and installer on the boot partition for
-# the opt-in cube-zigbee-firmware service. Files come from the GitHub
+# the cube-zigbee-firmware service. Files come from the GitHub
 # release and must match the hashes pinned in zigbee-firmware.sha256.
 function cube_zigbee_firmware() {
     local boot="$1"
@@ -40,9 +40,10 @@ function cube_zigbee_firmware() {
         cp "${cache}/${name}" "${boot}/cube-zigbee/"
     done
 
-    # Optional build-time opt-in; otherwise create the file after install.
-    if [ -f "${BOARD_DIR}/zigbee-install.txt" ]; then
-        cp "${BOARD_DIR}/zigbee-install.txt" "${boot}/zigbee-install.txt"
+    # Optional build-time opt-out; otherwise create the file on the boot
+    # partition before the first boot.
+    if [ -f "${BOARD_DIR}/no-zigbee-install.txt" ]; then
+        cp "${BOARD_DIR}/no-zigbee-install.txt" "${boot}/no-zigbee-install.txt"
     fi
 }
 

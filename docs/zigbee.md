@@ -4,8 +4,10 @@
 
 - The onboard Zigbee radio **works experimentally** with ZHA on one hub,
   with a custom EmberZNet firmware.
-- Installing HAOS does **not** change the radio. The radio has its own flash
-  and keeps Futurehome's firmware until you replace it.
+- The radio has its own flash. Images built from this repository replace
+  its firmware on first boot unless you opt out; see
+  [Automatic install](#automatic-install-from-the-haos-image). Writing other
+  HAOS images does not change the radio.
 - An experimental firmware and a serial installer (no debugger needed) are
   published; see [Install over serial](#install-over-serial). This was
   tested on one hub only.
@@ -192,20 +194,23 @@ Test coverage on the development hub:
 - `--from ezsp` and `--from recovery` were tested with this release.
 - In each case the radio then answered EZSP, and ZHA worked after the update.
 
-### Automatic install from the HAOS image (opt-in)
+### Automatic install from the HAOS image
 
 Images built from this repository put the same release files on the boot
 partition (folder `cube-zigbee/`) and include a service,
-`cube-zigbee-firmware`, that can install them at boot without a host shell.
-It does nothing unless a file named `zigbee-install.txt` exists at the root
-of the boot partition. Create it in one of these ways:
+`cube-zigbee-firmware`, that installs them at boot without a host shell.
+It is **on by default**. To keep Futurehome's radio firmware, create a file
+named `no-zigbee-install.txt` at the root of the boot partition before the
+first boot:
 
-- before building: `touch futurehome/cube2v0/zigbee-install.txt` in this
+- before building: `touch futurehome/cube2v0/no-zigbee-install.txt` in this
   repository, before copying the board files into the HAOS tree;
-- after installing, from the host shell: `touch /mnt/boot/zigbee-install.txt`,
-  then reboot.
+- after writing the image: the boot partition (`hassos-boot`) is FAT, so
+  any computer can mount it and add the file;
+- later, from the host shell: `touch /mnt/boot/no-zigbee-install.txt`. This
+  stops future installs and updates; it does not undo one already done.
 
-When enabled, the service runs at every boot, before the Supervisor starts,
+Unless opted out, the service runs at every boot, before the Supervisor starts,
 so nothing else uses the serial port. Before looking for the factory
 firmware it resets the radio through its reset pin, because the factory
 firmware can hang at power-on (see "Why earlier attempts failed").
@@ -237,7 +242,7 @@ on the hub, correctly:
 
 ZHA worked afterwards.
 
-A real first boot was then tested: the image, with `zigbee-install.txt`,
+A real first boot was then tested, with the earlier opt-in build: the image
 was written to the eMMC and the hub was powered on cold with the factory
 firmware (2.4.2) on the radio. The first attempt, without the radio reset,
 found the factory firmware hung and wrongly marked the radio as not

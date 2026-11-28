@@ -19,9 +19,11 @@ The built-in Zigbee radio is **experimental**. Its factory firmware speaks
 Futurehome's own serial protocol, which ZHA cannot use. A Cube-specific
 EmberZNet firmware works with ZHA on one test hub: a network formed and a
 light bulb paired. On that hub it was installed both through the radio's SWD
-contacts and over the serial port without a debugger. The installer and
-firmware are published as an experimental option, separate from the main
-installation; see [Install over serial](zigbee.md#install-over-serial). A
+contacts and over the serial port without a debugger. Images built from this repository install that
+firmware on first boot unless you opt out; see
+[Automatic install](zigbee.md#automatic-install-from-the-haos-image). A
+standalone [serial installer](zigbee.md#install-over-serial) is also
+published. A
 separate supported USB Zigbee coordinator is the conservative choice; that
 option has
 not been validated on this Cube.

@@ -1,9 +1,9 @@
 #!/bin/sh
-# Opt-in install of the Cube's onboard Zigbee (EFR32MG12) EmberZNet firmware.
+# Install of the Cube's onboard Zigbee (EFR32MG12) EmberZNet firmware.
 #
 # EXPERIMENTAL. Runs once per boot, before the Supervisor starts, so nothing
-# else holds the radio's serial port. It does nothing unless the file
-# zigbee-install.txt exists on the boot partition (/mnt/boot).
+# else holds the radio's serial port. On by default; it does nothing if the
+# file no-zigbee-install.txt exists on the boot partition (/mnt/boot).
 #
 # - Radio still runs the factory firmware: install the migration GBL, which
 #   also erases the factory NVM3 data.
@@ -17,7 +17,7 @@
 
 set -u
 
-ENABLE=/mnt/boot/zigbee-install.txt
+DISABLE=/mnt/boot/no-zigbee-install.txt
 FW=/mnt/boot/cube-zigbee
 STATE=/mnt/data/cube-zigbee-autoinstall
 PORT=/dev/ttyUSB0
@@ -26,7 +26,7 @@ GPIO_PA4=35    # GPIO1_A3, radio PA4 recovery check
 
 log() { echo "cube-zigbee: $*"; }
 
-[ -f "$ENABLE" ] || exit 0
+[ -f "$DISABLE" ] && exit 0
 
 migration=$(ls "$FW"/cube2v0-zigbee-ncp-*-factory-migration.gbl 2>/dev/null | head -n 1)
 update=$(ls "$FW"/cube2v0-zigbee-ncp-*.gbl 2>/dev/null | grep -v -- '-factory-migration\.gbl$' | head -n 1)

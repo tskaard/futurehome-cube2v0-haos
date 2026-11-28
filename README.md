@@ -15,7 +15,7 @@ is no published installation image or tested automatic OS update feed yet.
 | HAOS boot and Home Assistant onboarding | HAOS boot tested on two CUBE-2V0-EU hubs; onboarding tested on one |
 | Ethernet and USB | Working on the test hub |
 | Onboard Z-Wave | Z-Wave JS connects on `/dev/ttyS1`; a Popp & Co wall plug was paired, reported alive, and responded to on/off control |
-| Onboard Zigbee | **Experimental**: works with ZHA on one hub with a custom firmware; [serial installer and firmware](docs/zigbee.md#install-over-serial) published, tested on one hub |
+| Onboard Zigbee | **Experimental**: works with ZHA on one hub with a custom firmware, which the image installs on first boot ([opt-out](docs/zigbee.md#automatic-install-from-the-haos-image)); tested on one hub |
 | External USB Zigbee adapter | Possible USB option, not tested as part of this port |
 | OS updates | Official HAOS OS updates are unavailable for this custom board |
 
@@ -30,9 +30,10 @@ version.** The data-disk move erases the selected drive.
 The onboard Zigbee radio now works with ZHA on one development hub. A
 Cube-specific EmberZNet firmware was flashed through the radio's SWD debug
 contacts; ZHA formed a network and a light bulb paired and responded.
-An experimental installer and firmware that need no debugger are published
-in [Install over serial](docs/zigbee.md#install-over-serial). They have been
-tested on one hub only. See the [onboard Zigbee findings](docs/zigbee.md)
+Images built from this repository install that firmware on first boot
+([opt-out](docs/zigbee.md#automatic-install-from-the-haos-image)); a
+standalone [serial installer](docs/zigbee.md#install-over-serial) is also
+published. Both have been tested on one hub only. See the [onboard Zigbee findings](docs/zigbee.md)
 for details and the radio contact map. Do not flash other Zigbee images over
 serial: earlier attempts left two radios silent, and an image without the
 PA4 recovery check cannot be recovered over serial. Questions and test reports are welcome in the
@@ -45,12 +46,12 @@ Do not post shipping addresses or serial labels publicly.
 2. [Build the image](docs/build.md) from the pinned HAOS revision.
 3. [Install it on the Cube](docs/install.md), then move the data disk to USB.
 4. Select `/dev/ttyS1` when configuring the Z-Wave JS app.
-5. Optional, experimental: to use the onboard Zigbee radio with ZHA, replace
-   its firmware. Installing HAOS alone does not change the radio, and its
-   factory firmware does not work with ZHA. The image can do this at boot if
-   you [opt in](docs/zigbee.md#automatic-install-from-the-haos-image-opt-in),
-   or you can run the [serial installer](docs/zigbee.md#install-over-serial)
-   yourself.
+5. Select the **CP2102N** serial port (`/dev/ttyUSB0`) when adding ZHA for
+   the onboard Zigbee radio. Its factory firmware does not work with ZHA, so
+   on first boot the image **replaces the radio firmware** (experimental,
+   about a minute). To keep Futurehome's radio firmware,
+   [opt out](docs/zigbee.md#automatic-install-from-the-haos-image) before
+   the first boot.
 
 Installing an image overwrites the Cube's internal eMMC. The original
 Futurehome installation will be lost. Our original RockUSB backup was only

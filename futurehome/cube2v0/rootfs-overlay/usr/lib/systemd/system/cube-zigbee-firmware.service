@@ -1,11 +1,11 @@
 [Unit]
-Description=Cube onboard Zigbee firmware install (opt-in, experimental)
+Description=Cube onboard Zigbee firmware install (experimental)
 Documentation=https://github.com/tskaard/futurehome-cube2v0-haos/blob/main/docs/zigbee.md
 Requires=docker.service
 After=docker.service
 Before=haos-supervisor.service
 RequiresMountsFor=/mnt/boot /mnt/data
-ConditionPathExists=/mnt/boot/zigbee-install.txt
+ConditionPathExists=!/mnt/boot/no-zigbee-install.txt
 
 [Service]
 Type=oneshot
