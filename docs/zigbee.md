@@ -110,8 +110,11 @@ Two root causes were **confirmed over SWD** on the second hub.
    survives both software and pin resets; only a power cut clears it.
    Adding the factory firmware's extra errata write (`EMU+0x1A4 |= 0x7C00`)
    did not help. A test build with a bounded wait timed out and fell back to
-   bypass after both a software reset and a pin reset. Whether low-noise mode
-   ever starts after a true power-on reset is untested. Fix used: build with
+   bypass after both a software reset and a pin reset. On the development
+   hub the factory firmware (2.4.2) also hung in this wait after a cold
+   power-on, twice, and then started normally after a radio pin reset. So
+   low-noise mode did not start after a true power-on reset either, at least
+   for the factory firmware. Fix used: build with
    `SL_DEVICE_INIT_DCDC_BYPASS: 1`, at the cost of somewhat higher power use
    on a mains-powered hub.
 2. **NVM3 loop.** With DC-DC bypass, the image looped while opening NVM3.
@@ -201,7 +204,9 @@ of the boot partition. Create it in one of these ways:
   then reboot.
 
 When enabled, the service runs at every boot, before the Supervisor starts,
-so nothing else uses the serial port:
+so nothing else uses the serial port. Before looking for the factory
+firmware it resets the radio through its reset pin, because the factory
+firmware can hang at power-on (see "Why earlier attempts failed").
 
 - Factory radio firmware: installs the migration file. This takes about a
   minute and delays Home Assistant's start once.
@@ -228,8 +233,16 @@ on the hub, correctly:
 - did nothing when the bundled firmware was already installed;
 - updated through PA4.
 
-ZHA worked afterwards. **Not yet tested:** a real first boot of the image
-with the service running under systemd.
+ZHA worked afterwards.
+
+A real first boot was then tested: the image, with `zigbee-install.txt`,
+was written to the eMMC and the hub was powered on cold with the factory
+firmware (2.4.2) on the radio. The first attempt, without the radio reset,
+found the factory firmware hung and wrongly marked the radio as not
+factory. With the radio reset added, the service found the factory
+firmware, installed the migration file in 47 seconds and recorded the
+install; the radio then ran the new firmware. ZHA setup on that boot is
+not yet checked.
 
 ## Current experimental firmware and SWD procedure
 
@@ -300,8 +313,8 @@ Zigbee network key. Back it up, and do not share dumps publicly.
 
 ## Open work
 
-- Optional: test whether DC-DC low-noise mode starts after a true power-on
-  reset; bypass works and is the current choice.
+- Optional: test whether DC-DC low-noise mode can start at all on this
+  board; bypass works and is the current choice.
 - Tests on more hubs, including a first install from the factory firmware
   with this release.
 - Recover hub 1, which still holds the silent generic image.

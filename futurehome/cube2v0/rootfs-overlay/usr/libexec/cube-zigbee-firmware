@@ -93,6 +93,17 @@ recovery_reset() {
     echo "$GPIO_PA4" > /sys/class/gpio/unexport 2>/dev/null
 }
 
+pin_reset() {
+    # On the development hub the factory firmware hung at cold power-on,
+    # waiting for the DC-DC converter, and started normally after a pin
+    # reset. Reset the radio before looking for it.
+    gpio "$GPIO_RESET" low
+    sleep 0.2
+    gpio "$GPIO_RESET" in
+    echo "$GPIO_RESET" > /sys/class/gpio/unexport 2>/dev/null
+    sleep 2
+}
+
 done_ok() {
     echo "$want" > "$STATE/installed"
     rm -f "$STATE/pending"
@@ -107,6 +118,7 @@ if [ -z "$have" ] || [ "$pending" = migrate ]; then
     # Factory firmware? The installer stops before writing if it gets no reply.
     log "checking for factory radio firmware"
     [ -n "$pending" ] || { echo migrate > "$STATE/pending"; sync; }
+    pin_reset
     out=$(run_installer --from factory "/w/$(basename "$migration")")
     status=$?
     echo "$out" | sed 's/^/cube-zigbee: /'
