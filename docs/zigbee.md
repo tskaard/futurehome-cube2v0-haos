@@ -176,7 +176,9 @@ ha core start
 The upload takes about a minute. The installer stops before writing anything
 if the factory firmware does not answer. Then add the **Zigbee Home
 Automation** integration with serial port `/dev/ttyUSB0`, radio type EZSP,
-115200 baud and no flow control.
+115200 baud and no flow control. In the port list it is **CP2102N USB to
+UART Bridge Controller — Silicon Labs**. The other entry, **USB Serial**
+(`1a86:7523`), is a different serial chip on the hub, not the Zigbee radio.
 
 Later updates, with Home Assistant Core stopped, use `--from ezsp` and the
 non-migration file. If the firmware stops answering, use `--from recovery`
@@ -241,8 +243,8 @@ firmware (2.4.2) on the radio. The first attempt, without the radio reset,
 found the factory firmware hung and wrongly marked the radio as not
 factory. With the radio reset added, the service found the factory
 firmware, installed the migration file in 47 seconds and recorded the
-install; the radio then ran the new firmware. ZHA setup on that boot is
-not yet checked.
+install; the radio then ran the new firmware, and ZHA set up on the
+CP2102N port on that boot.
 
 ## Current experimental firmware and SWD procedure
 

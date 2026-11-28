@@ -82,4 +82,5 @@ Installing HAOS does not touch the Zigbee radio; it still runs Futurehome's
 firmware, which ZHA cannot use. To use it with ZHA, either enable the
 image's [automatic install](zigbee.md#automatic-install-from-the-haos-image-opt-in)
 or follow the experimental [serial install](zigbee.md#install-over-serial).
-Then add the Zigbee Home Automation integration on `/dev/ttyUSB0`.
+Then add the Zigbee Home Automation integration on `/dev/ttyUSB0`, listed as
+**CP2102N USB to UART Bridge Controller** (not **USB Serial**, `1a86:7523`).
