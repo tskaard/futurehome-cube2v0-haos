@@ -23,19 +23,14 @@ contacts and over the serial port without a debugger. Images built from this rep
 firmware on first boot unless you opt out; see
 [Automatic install](zigbee.md#automatic-install-from-the-haos-image). A
 standalone [serial installer](zigbee.md#install-over-serial) is also
-published. A
-separate supported USB Zigbee coordinator is the conservative choice; that
-option has
-not been validated on this Cube.
+published.
 
 ## Storage and updates
 
 The internal 8 GB eMMC held the OS, but only 1.3 GB remained free on the data
 partition after first boot. Supervisor blocked installing the Z-Wave JS app.
 On the test hub, moving the data disk to a 64 GB USB drive succeeded and
-the app then installed. A USB hub may be needed if you also attach a USB
-Zigbee coordinator. USB hub and coordinator combinations have not yet been
-tested.
+the app then installed.
 
 The Cube target has no official HAOS update feed. The test installation
 reported `Board 'cube2v0' not found in version file. No OS updates.`

@@ -16,7 +16,6 @@ is no published installation image or tested automatic OS update feed yet.
 | Ethernet and USB | Working on the test hub |
 | Onboard Z-Wave | Z-Wave JS connects on `/dev/ttyS1`; a Popp & Co wall plug was paired, reported alive, and responded to on/off control |
 | Onboard Zigbee | **Experimental**: works with ZHA on one hub with a custom firmware, which the image installs on first boot ([opt-out](docs/zigbee.md#automatic-install-from-the-haos-image)); tested on one hub |
-| External USB Zigbee adapter | Possible USB option, not tested as part of this port |
 | OS updates | Official HAOS OS updates are unavailable for this custom board |
 
 The Cube has 8 GB of internal eMMC. On the test hub, Home Assistant's data
